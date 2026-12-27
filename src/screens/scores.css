@@ -16,8 +16,10 @@
 .scores.narrow thead th:first-child { width: 25px; }
 
 /* Cell = bid | trick | bonus (1:1:2) over the running total. Narrow cells scale the top row down like the original's FittedBox. */
-.scores .sub { display: grid; grid-template-columns: 1fr 1fr 2fr; container-type: inline-size; margin-left: -1px; } /* split the whole column, line included */
-.scores .sub > span { padding: 0 0.35em; font-size: min(14px, 22.3cqw); height: min(27px, 43cqw); line-height: min(25px, 40cqw); }
+.scores .sub { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 2fr); container-type: inline-size; margin-left: -1px; letter-spacing: 0; } /* split the whole column, line included */
+.scores .sub > span { font-size: min(14px, 22.3cqw); height: min(27px, 43cqw); line-height: min(25px, 40cqw); }
+.scores .sub > :first-child { padding-left: 1px; } /* the column line */
+.scores .sub > .long { font-size: min(14px, 17.5cqw); } /* 10 tricks, a bonus of -100: as wide as the column allows */
 .scores .sub > span:not(:last-child) { border-right: 1px solid var(--line); }
 .scores .total { display: block; height: 30px; line-height: 27px; font-size: var(--text-md); font-variant-numeric: tabular-nums; border-top: 1px solid var(--line); background: var(--total-strip); }
 .scores .frac { width: fit-content; margin: 1px auto 0; padding: 0 1px; border-top: 1px solid var(--line); font-size: 11px; line-height: 16px; }

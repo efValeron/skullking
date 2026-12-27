@@ -110,9 +110,9 @@ export function ScoresScreen(props: ScoresProps) {
                     const body = p && (
                       <>
                         <span className="sub">
-                          <span>{p.away ? '' : p.bid}</span>
-                          <span>{p.away ? '' : p.trick}</span>
-                          <span>{p.away || !p.bonus ? '' : p.bonus}</span>
+                          <span className={p.bid > 9 ? 'long' : undefined}>{p.away ? '' : p.bid}</span>
+                          <span className={p.trick > 9 ? 'long' : undefined}>{p.away ? '' : p.trick}</span>
+                          <span className={String(p.bonus).length > 3 ? 'long' : undefined}>{p.away || !p.bonus ? '' : p.bonus}</span>
                         </span>
                         <span className="total">{totals[k]?.[i]}</span>
                       </>
