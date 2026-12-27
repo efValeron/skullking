@@ -145,13 +145,13 @@ export function runningTotals(rounds: Round[], players: number): number[][] {
   return rounds.map((r) => acc.map((sum, i) => (acc[i] = sum + (r.finished ? playerScore(r.players[i]!, r.cardsInRound) : 0))));
 }
 
-/** Scores so far for the bids screen; null before the first finished round. Several can lead; nobody does when all are equal. */
-export function standings(g: Game): { total: number; leader: boolean }[] | null {
+/** Scores so far for the bids screen; null before the first finished round. Several can lead or be last; nobody is either when all are equal. */
+export function standings(g: Game): { total: number; leader: boolean; last: boolean }[] | null {
   if (!hasFinishedRound(g)) return null;
   const totals = runningTotals(g.rounds, g.playerNames.length).at(-1)!;
   const max = Math.max(...totals);
-  const even = totals.every((x) => x === max);
-  return totals.map((total) => ({ total, leader: total === max && !even }));
+  const min = Math.min(...totals);
+  return totals.map((total) => ({ total, leader: total === max && max > min, last: total === min && max > min }));
 }
 
 // ---------- options / deck ----------

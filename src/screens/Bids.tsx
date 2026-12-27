@@ -10,8 +10,8 @@ export type BidsProps =
   | { mode: 'before'; game: Game; onMenu: () => void; onSubmit: (bids: number[]) => void; onClose?: never }
   | { mode: 'edit'; game: Game; onClose: () => void; onSubmit: (bids: number[]) => void; onMenu?: never };
 
-/** Score, the leader's star, name and dealer mark, always on one line: a long name shrinks to the room left (then «…»). */
-function BidHead({ name, score, dealer }: { name: string; score?: { total: number; leader: boolean }; dealer: boolean }) {
+/** Score, the leader's star or the outsider's toilet, name and dealer mark, always on one line: a long name shrinks to the room left (then «…»). */
+function BidHead({ name, score, dealer }: { name: string; score?: { total: number; leader: boolean; last: boolean }; dealer: boolean }) {
   const head = useRef<HTMLDivElement>(null);
   const text = useRef<HTMLSpanElement>(null);
   useLayoutEffect(() => {
@@ -31,15 +31,20 @@ function BidHead({ name, score, dealer }: { name: string; score?: { total: numbe
     const seen = new ResizeObserver(fit); // the column's width, not the name's: no loop
     seen.observe(head.current!);
     return () => seen.disconnect();
-  }, [name, score?.total, score?.leader, dealer]);
+  }, [name, score?.total, score?.leader, score?.last, dealer]);
   return (
     <div className="bid-head" ref={head}>
       {score && (
         <span className="bid-score">
           <span className="visually-hidden">{t.score}</span> {score.total}
           {score.leader && (
-            <span className="leader-mark" role="img" aria-label={t.leader} title={t.leader}>
+            <span className="score-mark" role="img" aria-label={t.leader} title={t.leader}>
               <Icon name="star" size={16} />
+            </span>
+          )}
+          {score.last && (
+            <span className="score-mark" role="img" aria-label={t.outsider} title={t.outsider}>
+              <Icon name="toilet" size={16} />
             </span>
           )}
         </span>
