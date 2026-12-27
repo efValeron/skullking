@@ -54,13 +54,13 @@
 .bid-block .stepper { margin-top: 8px; }
 /* Score so far to the left of the name, the leader's star or the outsider's toilet between them. Not in the original.
    Pangolin has one weight: a thin stroke makes the small digits as heavy as the name. */
-.bid-head { display: flex; align-items: baseline; justify-content: center; gap: 8px; padding: 0 4px; }
-.bid-head .player-name { display: flex; align-items: baseline; min-width: 0; }
-.bid-name { min-width: 0; white-space: nowrap; }
-.bid-name.cut { overflow: hidden; text-overflow: ellipsis; } /* only then: clipping shaves the edge of «Ж» */
-.bid-head .dealer-mark { position: relative; top: 3px; flex: none; }
+.player-head { display: flex; align-items: baseline; justify-content: center; gap: 8px; padding: 0 4px; }
+.player-head .player-name { display: flex; align-items: baseline; min-width: 0; }
+.player-text { min-width: 0; white-space: nowrap; }
+.player-text.cut { overflow: hidden; text-overflow: ellipsis; } /* only then: clipping shaves the edge of «Ж» */
+.player-head .dealer-mark { position: relative; top: 3px; flex: none; }
 .score-mark { display: inline-flex; vertical-align: -2px; margin-left: 4px; color: var(--primary); }
-.bid-score { position: relative; flex: none; color: var(--color-muted); font-size: var(--text-sm); line-height: 20px; -webkit-text-stroke: 0.4px currentColor; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.player-score { position: relative; flex: none; color: var(--color-muted); font-size: var(--text-sm); line-height: 20px; -webkit-text-stroke: 0.4px currentColor; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .bid-list > .bid-block:last-child { border-bottom-color: transparent; }
 .grid2 .bid-block { padding-bottom: 20px; background: linear-gradient(var(--divider), var(--divider)) 15px 100% / calc(100% - 30px) 1px no-repeat; border: 0; margin-bottom: 8px; }
 .grid2 .bid-block:last-child, .grid2 .bid-block:nth-last-child(2):nth-child(odd) { background: none; }
@@ -70,7 +70,7 @@
 
 /* Round */
 .round-block { padding-bottom: 8px; border-bottom: 1px solid var(--divider); margin-bottom: 8px; }
-.round-block .player-name { margin-bottom: 8px; }
+.round-block .player-head { margin-bottom: 8px; }
 .round-row { display: flex; align-items: center; text-align: center; }
 .round-labels { height: 23px; align-items: flex-start; color: var(--color-muted); }
 .round-labels > :not(:first-child) { padding-top: 2px; }

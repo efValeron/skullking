@@ -1,6 +1,7 @@
 // Shared building blocks; styles in app.css.
-import type { ReactNode } from 'react';
+import { useLayoutEffect, useRef, type ReactNode } from 'react';
 import { ArrowLeft, Check, GripVertical, Menu, Mic, Minus, PlayingCardsFan, Plus, Star, Toilet, Trash2, Undo2, X, type LucideIcon } from 'lucide-react';
+import type { Standing } from './game/model';
 import { t } from './i18n';
 
 // One icon set (Lucide, ISC): rounded strokes that match the rounded type and card stock.
@@ -17,6 +18,55 @@ export const DealerMark = () => (
     <Icon name="cards" size={18} />
   </span>
 );
+
+/** Score, the leader's star or the outsider's toilet, name and dealer mark, always on one line: a long name shrinks to the room left (then «…»). */
+export function PlayerHead({ name, score, dealer }: { name: string; score?: Standing; dealer: boolean }) {
+  const head = useRef<HTMLDivElement>(null);
+  const text = useRef<HTMLSpanElement>(null);
+  useLayoutEffect(() => {
+    const fit = () => {
+      const el = text.current;
+      if (!el) return;
+      el.style.fontSize = '';
+      el.classList.remove('cut');
+      const words = document.createRange();
+      words.selectNodeContents(el);
+      const tooLong = () => words.getBoundingClientRect().width > el.getBoundingClientRect().width + 0.05; // sub-pixel, unlike scrollWidth
+      for (let size = 21.5; tooLong() && size >= 14; size -= 0.5) el.style.fontSize = `${size}px`;
+      el.classList.toggle('cut', tooLong());
+    };
+    fit();
+    void document.fonts.ready.then(fit);
+    const seen = new ResizeObserver(fit); // the column's width, not the name's: no loop
+    seen.observe(head.current!);
+    return () => seen.disconnect();
+  }, [name, score?.total, score?.leader, score?.last, dealer]);
+  return (
+    <div className="player-head" ref={head}>
+      {score && (
+        <span className="player-score">
+          <span className="visually-hidden">{t.score}</span> {score.total}
+          {score.leader && (
+            <span className="score-mark" role="img" aria-label={t.leader} title={t.leader}>
+              <Icon name="star" size={16} />
+            </span>
+          )}
+          {score.last && (
+            <span className="score-mark" role="img" aria-label={t.outsider} title={t.outsider}>
+              <Icon name="toilet" size={16} />
+            </span>
+          )}
+        </span>
+      )}
+      <h2 className="player-name">
+        <span className="player-text" ref={text}>
+          {name}
+        </span>
+        {dealer && <DealerMark />}
+      </h2>
+    </div>
+  );
+}
 
 export function AppBar(props: {
   title: string;

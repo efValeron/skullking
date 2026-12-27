@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { BONUS_PRESETS, canFinish, dealerOf, lastRound, type Game, type PlayerRound, type Round } from '../game/model';
+import { BONUS_PRESETS, canFinish, dealerOf, lastRound, standings, type Game, type PlayerRound, type Round } from '../game/model';
 import { t } from '../i18n';
-import { AppBar, Button, Checkbox, DealerMark, Icon, Sheet, Stepper } from '../ui';
+import { AppBar, Button, Checkbox, Icon, PlayerHead, Sheet, Stepper } from '../ui';
 import { applyResults, roundIssues } from '../voice/drafts';
 import { useVoice, VoiceButtons, voiceLive } from '../voice/Voice';
 import './forms.css';
@@ -19,6 +19,7 @@ export function RoundScreen({ game, onMenu, onChange, onFinish }: RoundProps) {
   const r = lastRound(game);
   const names = game.playerNames;
   const dealer = dealerOf(game);
+  const scores = standings(game); // before this round
   /** Player whose bonus-preset sheet is open. */
   const [sheet, setSheet] = useState<number | null>(null);
 
@@ -38,10 +39,7 @@ export function RoundScreen({ game, onMenu, onChange, onFinish }: RoundProps) {
           const name = game.playerNames[i]!;
           return (
             <div className="round-block" key={i}>
-              <h2 className="player-name">
-                {name}
-                {i === dealer && <DealerMark />}
-              </h2>
+              <PlayerHead name={name} score={scores?.[i]} dealer={i === dealer} />
               <div className="round-row round-labels">
                 <span>{t.bids}</span> <span>{t.tricks}</span> <span>{t.bonus}</span>
               </div>
