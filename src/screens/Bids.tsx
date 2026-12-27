@@ -26,7 +26,7 @@ export function BidsScreen(props: BidsProps) {
   const blocks = r.players.map((p, i) => {
     const name = names[i]!;
     return (
-      <div className="bid-block" key={i}>
+      <div className={scores?.[i]?.leader ? 'bid-block leader' : 'bid-block'} key={i}>
         <PlayerHead name={name} score={scores?.[i]} dealer={i === dealer} />
         <Stepper
           label={name}

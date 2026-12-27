@@ -65,6 +65,10 @@
 .grid2 .bid-block { padding-bottom: 20px; background: linear-gradient(var(--divider), var(--divider)) 15px 100% / calc(100% - 30px) 1px no-repeat; border: 0; margin-bottom: 8px; }
 .grid2 .bid-block:last-child, .grid2 .bid-block:nth-last-child(2):nth-child(odd) { background: none; }
 .bids > .grid2 { margin-bottom: 2px; }
+/* The leader's cell: a light tint between the dividers, behind the content. Not in the original. */
+.leader:is(.bid-block, .round-block) { position: relative; isolation: isolate; }
+.leader:is(.bid-block, .round-block)::before { content: ""; position: absolute; inset: -4px -4px 4px; z-index: -1; border-radius: var(--radius-stock); background: var(--lead); }
+.grid2 .leader.bid-block::before { inset: -4px 2px 5px; }
 .bids > .card { align-self: center; padding: 20px 36px; line-height: 21px; }
 .bids > .btn { margin-top: 20px; }
 

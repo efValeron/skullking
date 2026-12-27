@@ -28,6 +28,7 @@
   --hint-selected: var(--color-paper-3);
   --line: var(--color-grid);
   --total-strip: color-mix(in oklab, var(--color-ink) 12%, transparent); /* darkens whatever row it sits on */
+  --lead: color-mix(in oklab, var(--color-accent) 9%, transparent); /* the leader's cell and column, over whatever is below */
   --now: var(--color-accent-2);
   --on-now: var(--color-card);
   --changed: var(--color-honey);

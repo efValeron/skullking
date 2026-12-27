@@ -6,6 +6,7 @@ import {
   isGameFinished,
   normalizeFinished,
   runningTotals,
+  standings,
   tricksTaken,
   type Game,
   type PlayerRound,
@@ -41,6 +42,7 @@ export function ScoresScreen(props: ScoresProps) {
 
   const rounds = edit ? working : orig;
   const totals = runningTotals(rounds, game.playerNames.length);
+  const lead = standings({ ...game, rounds }); // follows the edits
   const invalid = edit ? rounds.filter((r) => r.finished && !canFinish(r)) : [];
   const numbers = Array.from({ length: game.totalRounds - game.startRound + 1 }, (_, j) => game.startRound + j);
 
@@ -84,7 +86,7 @@ export function ScoresScreen(props: ScoresProps) {
             <tr>
               <th scope="col">{narrow ? t.numberColumn : t.round}</th>
               {game.playerNames.map((name, i) => (
-                <th key={i} scope="col">
+                <th key={i} scope="col" className={lead?.[i]?.leader ? 'leader' : undefined}>
                   {name}
                 </th>
               ))}
@@ -120,7 +122,7 @@ export function ScoresScreen(props: ScoresProps) {
                         key={i}
                         data-round={n}
                         data-player={i}
-                        className={edit && p && cellChanged(k, i) ? 'changed' : undefined}
+                        className={[lead?.[i]?.leader && 'leader', edit && p && cellChanged(k, i) && 'changed'].filter(Boolean).join(' ') || undefined}
                         title={p?.away ? t.playerOut : undefined}
                       >
                         {edit && p ? (

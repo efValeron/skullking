@@ -22,6 +22,9 @@
 .scores .total { display: block; height: 30px; line-height: 27px; font-size: var(--text-md); font-variant-numeric: tabular-nums; border-top: 1px solid var(--line); background: var(--total-strip); }
 .scores .frac { width: fit-content; margin: 1px auto 0; padding: 0 1px; border-top: 1px solid var(--line); font-size: 11px; line-height: 16px; }
 
+/* The leader's column, a light tint over any row. Not in the original. */
+.scores .leader { background: var(--lead); }
+
 /* As the original: teal tints the whole live round, brick fills a round that does not add up, honey a changed cell. */
 .scores tr.current { background: color-mix(in oklab, var(--now) 33%, transparent); }
 .scores tr.invalid { background: var(--error); }

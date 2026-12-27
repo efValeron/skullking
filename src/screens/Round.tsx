@@ -38,7 +38,7 @@ export function RoundScreen({ game, onMenu, onChange, onFinish }: RoundProps) {
         {r.players.map((p, i) => {
           const name = game.playerNames[i]!;
           return (
-            <div className="round-block" key={i}>
+            <div className={scores?.[i]?.leader ? 'round-block leader' : 'round-block'} key={i}>
               <PlayerHead name={name} score={scores?.[i]} dealer={i === dealer} />
               <div className="round-row round-labels">
                 <span>{t.bids}</span> <span>{t.tricks}</span> <span>{t.bonus}</span>
