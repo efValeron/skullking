@@ -43,12 +43,18 @@
   --torn-right: polygon(0 0, calc(100% - 0.60px) 0.0%, calc(100% - 2.11px) 3.4%, calc(100% - 1.73px) 4.9%, calc(100% - 2.62px) 8.7%, calc(100% - 0.80px) 10.3%, calc(100% - 2.23px) 12.0%, calc(100% - 0.67px) 15.1%, calc(100% - 1.00px) 16.6%, calc(100% - 2.15px) 18.7%, calc(100% - 2.22px) 21.3%, calc(100% - 2.24px) 25.1%, calc(100% - 2.55px) 27.9%, calc(100% - 3.00px) 31.6%, calc(100% - 1.71px) 33.2%, calc(100% - 2.01px) 36.1%, calc(100% - 2.44px) 38.5%, calc(100% - 1.86px) 42.4%, calc(100% - 1.71px) 45.9%, calc(100% - 1.45px) 48.3%, calc(100% - 1.83px) 51.3%, calc(100% - 2.10px) 54.1%, calc(100% - 2.26px) 58.1%, calc(100% - 1.74px) 60.6%, calc(100% - 1.29px) 62.8%, calc(100% - 0.83px) 64.7%, calc(100% - 1.18px) 68.0%, calc(100% - 0.67px) 69.9%, calc(100% - 1.11px) 71.9%, calc(100% - 2.43px) 75.4%, calc(100% - 2.27px) 79.3%, calc(100% - 1.57px) 82.2%, calc(100% - 1.80px) 85.6%, calc(100% - 1.15px) 89.1%, calc(100% - 2.43px) 90.9%, calc(100% - 2.99px) 93.2%, calc(100% - 2.01px) 95.6%, calc(100% - 1.50px) 98.7%, calc(100% - 1.5px) 100%, 0 100%);
   -webkit-tap-highlight-color: transparent;
 }
-body { min-height: 100vh; font-size: var(--text-sm); line-height: 20px; letter-spacing: 0.25px; font-synthesis: none; background: var(--color-paper); }
+body { font-size: var(--text-sm); line-height: 20px; letter-spacing: 0.25px; font-synthesis: none; background: var(--color-paper); }
 /* Parchment darkening toward its edges, fixed while content scrolls, like the original's background. */
 body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: var(--vignette), var(--grain), var(--fibre), var(--color-paper); }
 button, input { letter-spacing: inherit; }
 button, input { font: inherit; color: inherit; }
 button { cursor: pointer; }
+/* Each screen scrolls by itself and the page stands still: the browser's bars don't fold and resize the view,
+   nothing bounces at the ends, and a screen never opens at the previous one's scroll. */
+html, body { overscroll-behavior: none; }
+.scroller { height: 100dvh; overflow: hidden auto; overscroll-behavior: none; scroll-padding-top: var(--space-2xl); }
+/* No double-tap zoom: quick taps on a stepper are all counted. */
+html { touch-action: manipulation; }
 :where(button, a, [tabindex]):focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 h1, h2, h3 { max-width: none; }
 

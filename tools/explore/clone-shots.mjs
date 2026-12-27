@@ -175,7 +175,7 @@ await shot('49-bids-seven-grid');
 await btn('Начать раунд').click();
 await shot('50-round-seven');
 await plus('Аня: Взято', 9);
-await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
+await page.locator('.scroller:visible').evaluate((e) => e.scrollTo(0, e.scrollHeight));
 await shot('51-round-seven-scrolled');
 await btn('Завершить раунд').click();
 await shot('52-leaderboard-seven');

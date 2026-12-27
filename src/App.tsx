@@ -223,11 +223,15 @@ export function App() {
     }
   };
 
+  // The game route is several screens in turn: a new key gives each its own scroller, open at the top.
+  const last = game && lastRound(game);
+  const phase = last && [last.number, last.bidsFixed, last.finished].join();
+
   // Screens below the top stay mounted (hidden), like Flutter routes: unsaved bids/names survive a modal.
   return (
     <>
       {stack.map((r, i) => (
-        <div key={i} hidden={i < stack.length - 1}>
+        <div className="scroller" key={r.to === 'game' ? `${i}:${phase}` : i} hidden={i < stack.length - 1}>
           {render(r)}
         </div>
       ))}

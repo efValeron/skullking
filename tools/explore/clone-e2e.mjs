@@ -230,6 +230,41 @@ await btn('Продолжить').click();
 assert.equal(await page.getByRole('heading', { name: 'Ставки для раунда 11' }).count(), 1, 'continue → bids');
 console.log('ok  continue after reload');
 
+// Small phone: every screen opens at its top, Back returns to where the screen was left
+await page.setViewportSize({ width: 375, height: 548 });
+const scroller = page.locator('.scroller:visible');
+const scrollTo = (y) => scroller.evaluate((e, y) => e.scrollTo(0, y), y);
+const scrolled = () => scroller.evaluate((e) => Math.round(e.scrollTop));
+await scrollTo(1e6);
+await btn('Начать раунд').click();
+assert.equal(await scrolled(), 0, 'round opens at the top');
+await scrollTo(200);
+await page.touchscreen.tap(28, 28); // the menu; click() would scroll the sticky bar «into view» first
+await btn('Редактировать игроков').click();
+assert.equal(await scrolled(), 0, 'modal opens at the top');
+await btn('Закрыть').click();
+await page.waitForTimeout(300);
+assert.equal(await scrolled(), 200, 'Back keeps the scroll');
+await plus('Аня: Взято', 10);
+await scrollTo(1e6);
+await btn('Завершить раунд').click();
+await scrollTo(1e6);
+// The game is over after round 11; the bids after a long round are checked in a new 8-player game.
+await btn('Начать новую игру').click();
+for (let i = 0; i < 6; i++) await btn('Добавить игрока').click();
+for (const [i, n] of ['Аня', 'Дима', 'Оля', 'Иван', 'Игорь', 'Андрей', 'Катя', 'Зоя'].entries()) await page.getByLabel(`Введите имя ${i + 1}`).fill(n);
+await btn('Новая игра').click();
+await btn('Начать игру').click();
+await btn('Начать раунд').click();
+await plus('Зоя: Взято');
+await scrollTo(1e6);
+await btn('Завершить раунд').click();
+await scrollTo(1e6);
+await btn('Следующий раунд').click();
+assert.equal(await scrolled(), 0, 'next bids open at the top, first players not under the app bar');
+assert.equal(await page.evaluate(() => document.documentElement.scrollHeight - innerHeight), 0, 'the page itself never scrolls');
+console.log('ok  screens open at the top, Back keeps the scroll');
+
 assert.deepEqual(errors, [], 'no page errors');
 console.log('ALL OK');
 await browser.close();
