@@ -19,6 +19,7 @@ import {
   resetRound,
   runningTotals,
   setBids,
+  standings,
   suggestNames,
   updateLast,
   type Game,
@@ -156,6 +157,20 @@ describe('dealer', () => {
     expect(dealerAfterRemove(2, 0)).toBe(1);
     expect(dealerAfterRemove(2, 2)).toBe(0);
     expect(dealerAfterRemove(1, 3)).toBe(1);
+  });
+});
+
+describe('standings (bids screen)', () => {
+  const g = createGame(['a', 'b', 'c'], { totalRounds: 10, startRound: 1, maxCards: null });
+  const lead = (x: Game) => standings(x)!.map((s) => [s.total, s.leader]);
+  it('nothing before the first finished round', () => expect(standings(g)).toBeNull());
+  it('one leader; the open round adds nothing', () => {
+    const next = nextRound(play(g, [[1, 1], [0, 0], [1, 0]]));
+    expect(lead(updateLast(next, (r) => setBids(r, [2, 0, 0])))).toEqual([[20, true], [10, false], [-10, false]]);
+  });
+  it('a tie marks every leader, all equal marks nobody', () => {
+    expect(lead(play(g, [[0, 0], [0, 0], [0, 1]]))).toEqual([[10, true], [10, true], [-10, false]]);
+    expect(lead(play(g, [[0, 0], [0, 0], [0, 0]], true)).every(([, l]) => !l)).toBe(true);
   });
 });
 
